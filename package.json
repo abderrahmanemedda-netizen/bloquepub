@@ -1,0 +1,34 @@
+{
+  "name": "rempart-site",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Site vitrine du bloqueur de publicités libre Rempart — projet du module Logiciel libre.",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "productName": "Rempart",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "build:app": "vite build --base=./ --outDir app-site",
+    "app:build": "npm run build:app && node scripts/build-app.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/space-grotesk": "^5.2.8",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "react-router-dom": "^7.8.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.13",
+    "@types/react": "^19.1.12",
+    "@types/react-dom": "^19.1.9",
+    "@vitejs/plugin-react": "^5.0.2",
+    "electron": "^45.6.0",
+    "rollup": "npm:@rollup/wasm-node@^4.69.2",
+    "tailwindcss": "^4.1.13",
+    "typescript": "~5.9.2",
+    "vite": "^7.1.4"
+  }
+}

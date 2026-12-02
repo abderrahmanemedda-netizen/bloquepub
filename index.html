@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rempart — Le bloqueur de publicités libre et open source</title>
+    <meta
+      name="description"
+      content="Rempart est un bloqueur de publicités libre, sans pistage et sans compromis. Filtrage réseau, anti-pistage et contrôle parental, sur six plateformes."
+    />
+    <meta name="theme-color" content="#020617" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href="http://localhost:5173/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content="Rempart" />
+    <meta property="og:title" content="Rempart — Le bloqueur de publicités libre et open source" />
+    <meta
+      property="og:description"
+      content="Bloquez les publicités et les traqueurs, sur ordinateur comme sur mobile. Gratuit, auditable, sous licence GPL-3.0."
+    />
+    <meta property="og:url" content="http://localhost:5173/" />
+    <meta property="og:image" content="/og-image.png" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Rempart — Le bloqueur de publicités libre et open source" />
+    <meta
+      name="twitter:description"
+      content="Bloquez les publicités et les traqueurs, sur ordinateur comme sur mobile. Gratuit, auditable, sous licence GPL-3.0."
+    />
+    <meta name="twitter:image" content="/og-image.png" />
+
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("rempart-theme");
+          var dark = stored ? stored === "dark" : true;
+          document.documentElement.classList.toggle("dark", dark);
+          document.documentElement.style.colorScheme = dark ? "dark" : "light";
+        } catch (_) {
+          /* localStorage indisponible : on garde le thème sombre par défaut */
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

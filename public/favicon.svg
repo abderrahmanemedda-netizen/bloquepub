@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="rempart-favicon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#34d399"/>
+      <stop offset="1" stop-color="#0e7490"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#020617"/>
+  <path d="M32 7l19 7.5v15.6C51 41.3 43 49.4 32 53 21 49.4 13 41.3 13 30.1V14.5L32 7z" fill="url(#rempart-favicon)"/>
+  <path d="M21 31.5l7.5 7.5L43 23" fill="none" stroke="#020617" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
