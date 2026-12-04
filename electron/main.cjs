@@ -75,7 +75,8 @@ async function createWindow(url) {
 
 app.whenReady().then(async () => {
   const baseUrl = app.isPackaged ? await startServer() : DEV_URL;
-  const url = process.env.REMPART_ROUTE ? new URL(process.env.REMPART_ROUTE, baseUrl).toString() : baseUrl;
+  const route = process.env.REMPART_ROUTE;
+  const url = route && route.startsWith("/") ? new URL(route, baseUrl).toString() : baseUrl;
   const win = await createWindow(url);
 
   if (process.env.REMPART_SMOKE) {
@@ -94,6 +95,9 @@ app.whenReady().then(async () => {
   app.on("activate", () => {
     if (BrowserWindow.getAllWindows().length === 0) void createWindow(url);
   });
+}).catch((error) => {
+  process.stderr.write(`Démarrage impossible : ${String(error)}\n`);
+  app.exit(1);
 });
 
 app.on("window-all-closed", () => {
