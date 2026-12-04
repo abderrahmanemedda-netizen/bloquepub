@@ -105,8 +105,9 @@ export function Project() {
               « libre » signifie réellement.
             </p>
             <p className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-900 dark:text-amber-200">
-              <strong className="font-semibold">Cadre du travail :</strong> réalisation pédagogique. Aucun binaire,
-              aucun service de facturation et aucun serveur réel ne sont associés à ce site.
+              <strong className="font-semibold">Cadre du travail :</strong> réalisation pédagogique. Le seul binaire
+              distribué est l'application de démonstration — ce site compilé puis emballé dans Electron. Aucun service
+              de facturation et aucun serveur réel ne sont associés au projet.
             </p>
           </div>
         </div>

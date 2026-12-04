@@ -4,8 +4,9 @@ Site vitrine en **React + Vite + TypeScript + Tailwind CSS 4**, réalisé comme 
 *Logiciel libre* : une marque de démonstration, « Rempart », présentée comme un bloqueur de publicités et de
 traqueurs open source.
 
-Le contenu éditorial (chiffres, versions, adresse e-mail) est **pédagogique**. Aucun binaire, aucun service de
-facturation et aucun serveur réel ne sont associés à ce site.
+Le contenu éditorial (chiffres, versions, adresse e-mail) est **pédagogique**. Le seul binaire distribué est
+l'application de démonstration — ce site emballé dans Electron. Aucun service de facturation et aucun serveur réel
+ne sont associés à ce site.
 
 ## Prérequis
 
@@ -35,6 +36,7 @@ npm run build               # typecheck + build de production dans dist/
 npm run preview             # sert dist/ localement
 npm run build:app           # site compilé pour l'application de bureau, dans app-site/
 npm run app:build           # build:app + assemblage de release/Rempart/Rempart.exe
+npm run app:zip             # archive release/Rempart-windows-x64.zip, à publier dans une Release GitHub
 ```
 
 ## Variables d'environnement
@@ -55,7 +57,7 @@ Vite n'expose que les variables préfixées `VITE_` au navigateur : **n'y mettez
 ```
 src/
 ├── components/        # Button, Header, Footer, Accordion, Reveal, Icon, Logo, Layout…
-├── data/              # Contenu éditorial : fonctionnalités, plateformes, offres, FAQ, listes de filtres, projet
+├── data/              # Contenu éditorial : fonctionnalités, plateformes, application desktop, offres, FAQ, listes de filtres, projet
 ├── lib/               # Thème clair/sombre, métadonnées SEO, mise en forme, détection d'OS
 ├── pages/             # Home, Features, Download, Pricing, Project, Faq, Contact, NotFound
 ├── App.tsx            # Routes (React Router 7)
@@ -63,6 +65,7 @@ src/
 └── main.tsx
 electron/main.cjs      # Fenêtre de l'application de bureau + serveur local du site compilé
 scripts/build-app.mjs  # Assemblage de release/Rempart à partir du runtime Electron
+scripts/zip-app.mjs    # Archive release/Rempart-windows-x64.zip pour une Release GitHub
 app-site/              # Sortie de npm run build:app (généré)
 release/Rempart/       # Application Windows générée : Rempart.exe (généré)
 ```
@@ -86,9 +89,9 @@ polices auto-hébergées.
 
 ## Téléchargements : projets libres recommandés
 
-La marque « Rempart » est une marque de démonstration : aucun binaire « Rempart » n'est distribué ni hébergé. La page
-`/telechargement` lance un téléchargement direct depuis la source officielle de vrais projets libres,
-avec leur code source :
+La marque « Rempart » est une marque de démonstration : le seul binaire « Rempart » publié est la vitrine hors ligne
+(`Rempart-windows-x64.zip`, voir la section suivante). La page `/telechargement` lance sinon un téléchargement direct
+depuis la source officielle de vrais projets libres, avec leur code source :
 
 | Plateforme | Projet recommandé | Licence | Téléchargement direct |
 | --- | --- | --- | --- |
@@ -99,7 +102,8 @@ avec leur code source :
 | iOS | [AdGuard pour iOS](https://adguard.com/) | GPL-3.0 | [App Store](https://apps.apple.com/fr/app/id1047223162) |
 | Navigateurs | [uBlock Origin](https://github.com/gorhill/uBlock) | GPL-3.0 | [.xpi Mozilla](https://addons.mozilla.org/firefox/downloads/latest/ublock-origin/latest.xpi) |
 
-Toutes les URLs sont centralisées dans [src/data/platforms.ts](src/data/platforms.ts) : vérifiez-les
+Toutes les URLs sont centralisées dans [src/data/platforms.ts](src/data/platforms.ts) (et
+[src/data/desktopApp.ts](src/data/desktopApp.ts) pour l'archive Windows) : vérifiez-les
 avant publication, elles pointent vers des projets tiers dont les marques appartiennent à leurs
 éditeurs respectifs.
 
@@ -114,6 +118,23 @@ npm run app:build
 Cela produit `release/Rempart/Rempart.exe`, à double-cliquer. Au démarrage, l'application ouvre un serveur
 local sur `127.0.0.1` (port libre), y sert le site compilé dans `app-site/`, puis ferme ce serveur à la
 fermeture de la fenêtre : le site fonctionne donc hors ligne, sans `lancer-site.bat`.
+
+### Publier l'archive pour que le bouton « Télécharger » fonctionne
+
+```bash
+npm run app:zip             # produit release/Rempart-windows-x64.zip (≈ 151 Mo)
+```
+
+Sur `https://github.com/<compte>/rempart/releases/new` : créez un tag (ex. `app-v1.0.0`), glissez
+`Rempart-windows-x64.zip` dans « Package assets », puis publiez. Le bouton de la page `/telechargement`
+vise `.../releases/latest/download/Rempart-windows-x64.zip` : le nom de l'asset doit donc être exactement
+celui-là, et le lien renvoie une 404 GitHub tant que la Release n'existe pas.
+
+- L'archive fait environ 151 Mo (dossier extrait ≈ 360 Mo) : GitHub n'accepte pas un fichier de plus de
+  100 Mo dans le dépôt, c'est pourquoi l'asset passe par une Release et non par une branche.
+- `Rempart.exe` seul ne fonctionne pas : il faut extraire le dossier entier (runtime Electron).
+- Le binaire n'est pas signé : SmartScreen affiche un avertissement au premier lancement, ce qui est
+  normal pour un rendu pédagogique.
 
 - Les liens vers les sites officiels des projets libres s'ouvrent dans le navigateur système.
 - Le runtime `node_modules/electron/dist` doit être présent. S'il manque, lancez

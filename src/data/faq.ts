@@ -25,7 +25,7 @@ export const faqs: FaqItem[] = [
     category: "Installation",
     question: "Quelles plateformes sont prises en charge ?",
     answer:
-      "Windows, macOS, GNU/Linux, Android, iOS ainsi que les navigateurs Chrome, Firefox et Edge via une extension. Cette vitrine ne distribue aucune application « Rempart » : la page Téléchargement télécharge directement des projets libres réels depuis leurs sources officielles.",
+      "Windows, macOS, GNU/Linux, Android, iOS ainsi que les navigateurs Chrome, Firefox et Edge via une extension. Cette vitrine ne distribue qu'un seul fichier : l'application Windows Rempart, qui est ce site lui-même, servi hors ligne. Les bloqueurs, eux, se téléchargent directement depuis les sources officielles de projets libres réels.",
   },
   {
     category: "Installation",

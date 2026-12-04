@@ -37,8 +37,15 @@ const skipExisting = async (source) => {
 
 await cp(runtime, out, { recursive: true, filter: skipExisting });
 
-if (!(await exists(path.join(out, "Rempart.exe")))) {
-  await rename(path.join(out, "electron.exe"), path.join(out, "Rempart.exe"));
+const rempartExe = path.join(out, "Rempart.exe");
+const electronExe = path.join(out, "electron.exe");
+
+if (!(await exists(rempartExe))) {
+  await rename(electronExe, rempartExe);
+} else {
+  // La copie ci-dessus ramène electron.exe à chaque build : 250 Mo de doublon
+  // dans l'archive si on ne le retire pas.
+  await rm(electronExe, { force: true });
 }
 
 const appDir = path.join(out, "resources", "app");

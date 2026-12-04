@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Button, buttonClasses } from "../components/Button";
 import { Icon } from "../components/Icon";
 import { Reveal, SectionHeading } from "../components/Reveal";
+import { desktopApp } from "../data/desktopApp";
 import { installSteps, platforms, type PlatformId } from "../data/platforms";
 import { useDetectedOs } from "../lib/useDetectedOs";
 import { usePageMeta } from "../lib/seo";
@@ -65,16 +66,16 @@ export function Download() {
             Téléchargez un vrai bloqueur libre.
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-600 dark:text-slate-300">
-            Rempart est un projet pédagogique : aucune application de ce nom n'est distribuée. Pour passer à la pratique,
-            chaque bouton ci-dessous mène à un projet open source réel, gratuit et maintenu : le fichier se télécharge
-            directement depuis son site ou son dépôt officiel.
+            Deux choses se téléchargent ici. Les bloqueurs, d'abord : chaque bouton mène à un projet open source réel,
+            gratuit et maintenu, et le fichier part directement de son site ou de son dépôt officiel. L'application de
+            démonstration ensuite, plus bas : Rempart.exe, ce site emballé dans une fenêtre Windows.
           </p>
           <p className="mt-6 inline-flex items-start gap-2 rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs font-medium leading-relaxed text-amber-800 dark:text-amber-300">
             <Icon name="external" className="mt-0.5 size-3.5 shrink-0" />
             <span>
-              Projet pédagogique : les liens pointent vers les sites officiels de projets libres (AdGuard Home, AdAway,
-              uBlock Origin, AdGuard pour iOS). Aucun fichier n'est hébergé ici : le téléchargement part de la source
-              officielle du projet.
+              Les liens des bloqueurs pointent vers les sites officiels de projets libres (AdGuard Home, AdAway, uBlock
+              Origin, AdGuard pour iOS) : rien n'est hébergé ici, le fichier part toujours de sa source officielle. Le
+              seul binaire publié par ce projet est Rempart.exe, la vitrine hors ligne : il affiche ce site, il ne bloque rien.
             </span>
           </p>
         </div>
@@ -291,6 +292,95 @@ export function Download() {
                   <Icon name="mail" className="size-4" />
                 </Link>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="container-page py-16 sm:py-20">
+        <div id="application-windows" className="card-surface grid gap-8 p-8 sm:p-10 lg:grid-cols-[1.05fr_0.95fr]">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-600 dark:text-emerald-400">
+              Application de démonstration
+            </p>
+            <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
+              Télécharger l'application Windows
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-300">{desktopApp.description}</p>
+            <ul className="mt-6 space-y-3">
+              {desktopApp.highlights.map((highlight) => (
+                <li key={highlight} className="flex gap-3 text-sm text-slate-600 dark:text-slate-300">
+                  <Icon name="checkCircle" className="mt-0.5 size-4 shrink-0 text-emerald-500" />
+                  <span>{highlight}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 flex items-start gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs leading-relaxed text-amber-800 dark:text-amber-300">
+              <Icon name="alert" className="mt-0.5 size-3.5 shrink-0" />
+              {desktopApp.honesty}
+            </p>
+          </div>
+
+          <div className="flex flex-col gap-6">
+            <div className="rounded-2xl border border-slate-200 p-6 dark:border-white/10">
+              <dl className="grid grid-cols-2 gap-4 text-sm">
+                {[
+                  ["Fichier", desktopApp.archive],
+                  ["Taille", desktopApp.size],
+                  ["Licence", desktopApp.license],
+                  ["Système", desktopApp.system],
+                ].map(([label, value]) => (
+                  <div key={label}>
+                    <dt className="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">{label}</dt>
+                    <dd className="mt-1 break-words font-medium text-slate-900 dark:text-white">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+
+              <a href={desktopApp.download} className={buttonClasses("primary", "lg", "mt-6 w-full")}>
+                <Icon name="download" className="size-5" />
+                Télécharger {desktopApp.archive}
+                <span className="sr-only"> ({desktopApp.size}, contient {desktopApp.executable})</span>
+              </a>
+
+              <p className="mt-3 text-xs leading-relaxed text-slate-500 dark:text-slate-400">{desktopApp.warning}</p>
+
+              <div className="mt-4 flex flex-wrap gap-2">
+                <a
+                  href={desktopApp.releases}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={buttonClasses("secondary", "sm", "flex-1")}
+                >
+                  Autres versions
+                  <Icon name="external" className="size-3.5" />
+                </a>
+                <a
+                  href={desktopApp.repository}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={buttonClasses("secondary", "sm", "flex-1")}
+                >
+                  Code source
+                  <Icon name="code" className="size-3.5" />
+                </a>
+              </div>
+            </div>
+
+            <div>
+              <h3 className="font-display text-sm font-semibold text-slate-900 dark:text-white">
+                Installation en trois étapes
+              </h3>
+              <ol className="mt-4 space-y-3">
+                {desktopApp.steps.map((step, index) => (
+                  <li key={step} className="flex gap-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                    <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-emerald-500/10 font-display text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+                      {index + 1}
+                    </span>
+                    {step}
+                  </li>
+                ))}
+              </ol>
             </div>
           </div>
         </div>

@@ -12,7 +12,8 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "build:app": "vite build --base=./ --outDir app-site",
-    "app:build": "npm run build:app && node scripts/build-app.mjs"
+    "app:build": "npm run build:app && node scripts/build-app.mjs",
+    "app:zip": "node scripts/zip-app.mjs"
   },
   "dependencies": {
     "@fontsource-variable/space-grotesk": "^5.2.8",

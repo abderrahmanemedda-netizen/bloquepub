@@ -91,7 +91,7 @@ export function Footer() {
             Rempart — projet individuel du module Logiciel libre. Aucune donnée personnelle n'est collectée sur
             ce site.
           </p>
-          <p>Réalisation pédagogique : aucun binaire ni service réel n'est distribué.</p>
+          <p>Réalisation pédagogique : Rempart.exe est une vitrine hors ligne, pas un bloqueur.</p>
         </div>
       </div>
     </footer>
