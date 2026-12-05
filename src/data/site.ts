@@ -1,10 +1,10 @@
 export const site = {
-  name: "Rempart",
+  name: "Bloquepub",
   tagline: "Le bloqueur de publicités libre et open source.",
-  email: "contact@rempart.example",
+  email: "contact@bloquepub.example",
   license: "GPL-3.0",
   mission:
-    "Rempart est né dans le cadre du module Logiciel libre : montrer qu'un outil grand public peut être agréable, efficace et entièrement auditable.",
+    "Bloquepub est né dans le cadre du module Logiciel libre : montrer qu'un outil grand public peut être agréable, efficace et entièrement auditable.",
 };
 
 export interface NavItem {
@@ -15,6 +15,7 @@ export interface NavItem {
 
 export const navItems: NavItem[] = [
   { to: "/", label: "Accueil", end: true },
+  { to: "/application", label: "L'app" },
   { to: "/fonctionnalites", label: "Fonctionnalités" },
   { to: "/telechargement", label: "Téléchargement" },
   { to: "/tarifs", label: "Tarifs" },

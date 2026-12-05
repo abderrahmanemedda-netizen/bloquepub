@@ -18,7 +18,7 @@ interface PageMetaOptions {
 
 export function usePageMeta({ title, description, path }: PageMetaOptions) {
   useEffect(() => {
-    const fullTitle = `${title} · Rempart`;
+    const fullTitle = `${title} · Bloquepub`;
     document.title = fullTitle;
 
     upsertMeta("name", "description", description);

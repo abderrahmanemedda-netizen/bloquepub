@@ -12,7 +12,7 @@ export const freedoms = [
   {
     title: "Modifier",
     lead: "de ",
-    description: "Adapter Rempart à vos besoins : listes, interface, intégrations, distribution.",
+    description: "Adapter Bloquepub à vos besoins : listes, interface, intégrations, distribution.",
   },
   {
     title: "Partager",
@@ -98,7 +98,7 @@ export const contributionSteps = [
   },
 ];
 
-export const packageSnippet = `git clone https://exemple.org/rempart/rempart.git
-cd rempart
+export const packageSnippet = `git clone https://exemple.org/bloquepub/bloquepub.git
+cd bloquepub
 npm install
 npm run dev`;

@@ -46,7 +46,7 @@ export function Features() {
   usePageMeta({
     title: "Fonctionnalités — blocage, anti-pistage, filtres",
     description:
-      "Découvrez les fonctionnalités de Rempart : moteur de filtrage rapide, anti-pistage, bouclier familial et listes personnalisables.",
+      "Découvrez les fonctionnalités de Bloquepub : moteur de filtrage rapide, anti-pistage, bouclier familial et listes personnalisables.",
     path: "/fonctionnalites",
   });
 
@@ -92,7 +92,7 @@ export function Features() {
             Fonctionnalités
           </p>
           <h1 className="mt-4 max-w-3xl font-display text-4xl font-semibold tracking-tight text-slate-900 sm:text-5xl dark:text-white">
-            Ce que Rempart bloque, et comment il le fait.
+            Ce que Bloquepub bloque, et comment il le fait.
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-600 dark:text-slate-300">
             Six piliers, un même objectif : vous rendre le contrôle de ce qui s'affiche et de ce qui circule. Chaque
@@ -350,20 +350,20 @@ export function Features() {
           <Reveal>
             <SectionHeading
               eyebrow="Comparaison"
-              title="Ce qui distingue Rempart"
-              description="Face aux bloqueurs intégrés aux navigateurs et aux extensions commerciales, voici comment Rempart se situe."
+              title="Ce qui distingue Bloquepub"
+              description="Face aux bloqueurs intégrés aux navigateurs et aux extensions commerciales, voici comment Bloquepub se situe."
             />
           </Reveal>
           <div className="mx-auto mt-10 max-w-4xl overflow-x-auto">
             <table className="w-full min-w-[36rem] border-collapse text-left text-sm">
-              <caption className="sr-only">Comparaison des fonctionnalités entre Rempart et d'autres catégories de bloqueurs</caption>
+              <caption className="sr-only">Comparaison des fonctionnalités entre Bloquepub et d'autres catégories de bloqueurs</caption>
               <thead>
                 <tr className="border-b border-slate-200 text-xs uppercase tracking-wide text-slate-500 dark:border-white/10 dark:text-slate-400">
                   <th scope="col" className="py-3 pr-4 font-medium">
                     Fonctionnalité
                   </th>
                   <th scope="col" className="bg-emerald-500/5 px-4 py-3 font-semibold text-emerald-800 dark:text-emerald-300">
-                    Rempart
+                    Bloquepub
                   </th>
                   <th scope="col" className="px-4 py-3 font-medium">
                     Bloqueur intégré
@@ -383,7 +383,7 @@ export function Features() {
                       {row.label}
                     </th>
                     <td className="bg-emerald-500/5 px-4 py-3.5">
-                      <ComparisonCell value={row.rempart} />
+                      <ComparisonCell value={row.bloquepub} />
                     </td>
                     <td className="px-4 py-3.5">
                       <ComparisonCell value={row.builtin} />
@@ -410,7 +410,7 @@ export function Features() {
               Prêt à voir la différence ?
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-              Testez Rempart gratuitement, puis ajustez vos listes de filtres à votre façon.
+              Testez Bloquepub gratuitement, puis ajustez vos listes de filtres à votre façon.
             </p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">

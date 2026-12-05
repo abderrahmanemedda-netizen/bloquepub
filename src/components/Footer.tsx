@@ -13,6 +13,7 @@ const columns: { title: string; links: FooterLink[] }[] = [
   {
     title: "Produit",
     links: [
+      { label: "Aperçu de l'application", to: "/application" },
       { label: "Fonctionnalités", to: "/fonctionnalites" },
       { label: "Téléchargement", to: "/telechargement" },
       { label: "Tarifs", to: "/tarifs" },
@@ -29,6 +30,8 @@ const columns: { title: string; links: FooterLink[] }[] = [
   {
     title: "Aide",
     links: [
+      { label: "Colonne d'aide et raccourcis", to: "/application#aide" },
+      { label: "Donner mon avis", to: "/application#avis" },
       { label: "Signaler un faux positif", to: "/contact?sujet=faux-positif" },
       { label: "Signaler une publicité manquée", to: "/contact?sujet=pub-manquee" },
       { label: "Licence GNU GPL-3.0", to: "https://www.gnu.org/licenses/gpl-3.0.fr.html", external: true },
@@ -41,7 +44,7 @@ export function Footer() {
     <footer className="border-t border-slate-200 bg-white dark:border-white/10 dark:bg-slate-950">
       <div className="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div className="sm:col-span-2 lg:col-span-1">
-          <Link to="/" className="inline-flex rounded-lg" aria-label="Rempart — retour à l'accueil">
+          <Link to="/" className="inline-flex rounded-lg" aria-label="Bloquepub — retour à l'accueil">
             <Logo />
           </Link>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-600 dark:text-slate-400">
@@ -88,10 +91,10 @@ export function Footer() {
       <div className="border-t border-slate-200 dark:border-white/10">
         <div className="container-page flex flex-col gap-3 py-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between dark:text-slate-400">
           <p>
-            Rempart — projet individuel du module Logiciel libre. Aucune donnée personnelle n'est collectée sur
+            Bloquepub — projet individuel du module Logiciel libre. Aucune donnée personnelle n'est collectée sur
             ce site.
           </p>
-          <p>Réalisation pédagogique : Rempart.exe est une vitrine hors ligne, pas un bloqueur.</p>
+          <p>Réalisation pédagogique : Bloquepub.exe est une vitrine hors ligne, pas un bloqueur.</p>
         </div>
       </div>
     </footer>

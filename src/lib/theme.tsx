@@ -17,7 +17,7 @@ const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 function getInitialTheme(): Theme {
   try {
-    const stored = window.localStorage.getItem("rempart-theme");
+    const stored = window.localStorage.getItem("bloquepub-theme");
     if (stored === "light" || stored === "dark") return stored;
   } catch {
     /* stockage indisponible */
@@ -33,7 +33,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     root.classList.toggle("dark", theme === "dark");
     root.style.colorScheme = theme;
     try {
-      window.localStorage.setItem("rempart-theme", theme);
+      window.localStorage.setItem("bloquepub-theme", theme);
     } catch {
       /* stockage indisponible */
     }

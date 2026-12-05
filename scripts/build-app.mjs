@@ -4,7 +4,7 @@ import path from "node:path";
 const root = path.resolve(import.meta.dirname, "..");
 const runtime = path.join(root, "node_modules", "electron", "dist");
 const site = path.join(root, "app-site");
-const out = path.join(root, "release", "Rempart");
+const out = path.join(root, "release", "Bloquepub");
 
 const required = [
   [runtime, "node_modules/electron/dist (exécutez node node_modules/electron/install.js)"],
@@ -37,11 +37,11 @@ const skipExisting = async (source) => {
 
 await cp(runtime, out, { recursive: true, filter: skipExisting });
 
-const rempartExe = path.join(out, "Rempart.exe");
+const bloquepubExe = path.join(out, "Bloquepub.exe");
 const electronExe = path.join(out, "electron.exe");
 
-if (!(await exists(rempartExe))) {
-  await rename(electronExe, rempartExe);
+if (!(await exists(bloquepubExe))) {
+  await rename(electronExe, bloquepubExe);
 } else {
   // La copie ci-dessus ramène electron.exe à chaque build : 250 Mo de doublon
   // dans l'archive si on ne le retire pas.
@@ -57,13 +57,13 @@ await cp(site, path.join(appDir, "site"), { recursive: true });
 const pkg = JSON.parse(await readFile(path.join(root, "package.json"), "utf8"));
 await writeFile(
   path.join(appDir, "package.json"),
-  `${JSON.stringify({ name: "rempart-app", productName: "Rempart", version: pkg.version, main: "main.cjs" }, null, 2)}\n`
+  `${JSON.stringify({ name: "bloquepub-app", productName: "Bloquepub", version: pkg.version, main: "main.cjs" }, null, 2)}\n`
 );
 
 const entries = await readdir(out);
 console.log(`Application Windows prête : ${out}`);
 console.log(`${entries.length} éléments, exécutables : ${entries.filter((name) => name.endsWith(".exe")).join(", ") || "aucun"}`);
-console.log(`Double-cliquez sur ${path.join(out, "Rempart.exe")}`);
+console.log(`Double-cliquez sur ${path.join(out, "Bloquepub.exe")}`);
 
 async function exists(target) {
   try {

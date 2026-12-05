@@ -10,7 +10,7 @@ export function Faq() {
   usePageMeta({
     title: "Questions fréquentes",
     description:
-      "Réponses aux questions sur l'installation, le fonctionnement, la confidentialité et la licence de Rempart.",
+      "Réponses aux questions sur l'installation, le fonctionnement, la confidentialité et la licence de Bloquepub.",
     path: "/faq",
   });
 

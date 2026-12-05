@@ -7,6 +7,111 @@
     "Helvetica Neue", Arial, sans-serif;
   --font-display: "Space Grotesk Variable", "Space Grotesk", ui-sans-serif,
     system-ui, sans-serif;
+
+  --color-citron-400: #c6f24e;
+  --color-citron-500: #a8e01f;
+  --color-coral-400: #ff8a5b;
+  --color-coral-500: #ff6b3d;
+  --color-lagon-400: #34d3ff;
+  --color-lagon-500: #0bb8e6;
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-pop: pop 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-shimmer: shimmer 2.6s linear infinite;
+  --animate-aurora: aurora 16s ease-in-out infinite alternate;
+  --animate-pulse-ring: pulse-ring 2.4s ease-out infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 200% 50%;
+  }
+}
+
+@keyframes aurora {
+  0% {
+    transform: translate3d(-6%, -3%, 0) scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translate3d(5%, 4%, 0) scale(1.15);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-3%, 6%, 0) scale(1.05);
+    opacity: 0.8;
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes splash-shield {
+  0% {
+    transform: scale(0.6) rotate(-12deg);
+    opacity: 0;
+  }
+  55% {
+    transform: scale(1.06) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes splash-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.995);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @layer base {
@@ -51,6 +156,66 @@
 
 @utility card-surface {
   @apply rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-white/10 dark:bg-slate-900/60;
+}
+
+@utility gradient-text {
+  @apply bg-gradient-to-r from-emerald-500 via-lagon-400 to-citron-400 bg-clip-text text-transparent;
+  background-size: 200% auto;
+}
+
+@utility halo {
+  @apply pointer-events-none absolute -z-10 rounded-full blur-3xl;
+}
+
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(60% 60% at 50% 40%, rgba(16, 185, 129, 0.28), transparent 70%),
+    linear-gradient(160deg, #020617, #04212c 60%, #052e2b);
+  animation: splash-out 0.45s ease 1.55s forwards;
+}
+
+.splash-shield {
+  animation: splash-shield 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.splash-bar {
+  overflow: hidden;
+  height: 3px;
+  width: 190px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.splash-bar::after {
+  content: "";
+  display: block;
+  height: 100%;
+  width: 40%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #34d399, #34d3ff, #c6f24e);
+  animation: splash-progress 1.5s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+@keyframes splash-progress {
+  from {
+    transform: translateX(-105%);
+  }
+  to {
+    transform: translateX(270%);
+  }
+}
+
+.page-enter {
+  animation: page-in 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.screen-swap {
+  animation: page-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .reveal {

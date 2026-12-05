@@ -23,7 +23,7 @@ export function Project() {
   usePageMeta({
     title: "Le projet — étude de cas d'un bloqueur libre",
     description:
-      "L'histoire, les choix techniques et la feuille de route de Rempart, un projet individuel réalisé dans le cadre du module Logiciel libre.",
+      "L'histoire, les choix techniques et la feuille de route de Bloquepub, un projet individuel réalisé dans le cadre du module Logiciel libre.",
     path: "/projet",
   });
 
@@ -60,7 +60,7 @@ export function Project() {
               Un bloqueur de publicités, libre de bout en bout.
             </h1>
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-600 dark:text-slate-300">
-              Rempart est une étude de cas menée par un seul étudiant : concevoir un produit complet — site vitrine,
+              Bloquepub est une étude de cas menée par un seul étudiant : concevoir un produit complet — site vitrine,
               applications, listes de filtres — sans jamais abandonner les principes du logiciel libre.
             </p>
           </div>
@@ -99,7 +99,7 @@ export function Project() {
               grand public, où les enjeux de licence et de vie privée sont particulièrement concrets.
             </p>
             <p>
-              De cette étude est né Rempart, un produit de démonstration mais cohérent : une identité, des pages, une
+              De cette étude est né Bloquepub, un produit de démonstration mais cohérent : une identité, des pages, une
               grille tarifaire « open core » et un parcours de téléchargement complet. L'objectif pédagogique est
               double — pratiquer le développement web moderne et savoir expliquer, à un public non technique, ce que
               « libre » signifie réellement.

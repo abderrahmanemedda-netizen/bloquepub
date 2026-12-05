@@ -60,7 +60,7 @@ export const deepDives: DeepDive[] = [
     eyebrow: "Moteur de filtrage",
     title: "Un moteur rapide, écrit pour durer",
     description:
-      "Le cœur de Rempart compile les listes de filtres en structures compressées chargées en mémoire. Résultat : un blocage en quelques microsecondes, sans ralentir la navigation.",
+      "Le cœur de Bloquepub compile les listes de filtres en structures compressées chargées en mémoire. Résultat : un blocage en quelques microsecondes, sans ralentir la navigation.",
     bullets: [
       "Compilation incrémentale des règles au démarrage",
       "Compatible avec la syntaxe de filtrage utilisée par les listes communautaires",
@@ -74,7 +74,7 @@ export const deepDives: DeepDive[] = [
     eyebrow: "Vie privée",
     title: "Zéro télémétrie, par conception",
     description:
-      "Rempart ne possède pas de serveur d'analyse et n'envoie aucun rapport d'usage. Les statistiques restent sur votre appareil, et vous pouvez les effacer d'un clic.",
+      "Bloquepub ne possède pas de serveur d'analyse et n'envoie aucun rapport d'usage. Les statistiques restent sur votre appareil, et vous pouvez les effacer d'un clic.",
     bullets: [
       "Aucun identifiant unique, aucun compte requis",
       "Statistiques stockées localement, exportables en CSV",
@@ -87,17 +87,17 @@ export const deepDives: DeepDive[] = [
 
 export interface ComparisonRow {
   label: string;
-  rempart: boolean | "partial" | "no";
+  bloquepub: boolean | "partial" | "no";
   builtin: boolean | "partial" | "no";
   proprietary: boolean | "partial" | "no";
 }
 
 export const comparisonRows: ComparisonRow[] = [
-  { label: "Blocage des publicités vidéo", rempart: true, builtin: "partial", proprietary: true },
-  { label: "Anti-pistage avancé", rempart: true, builtin: "partial", proprietary: true },
-  { label: "Listes de filtres personnalisables", rempart: true, builtin: "no", proprietary: "partial" },
-  { label: "Contrôle parental inclus", rempart: true, builtin: "no", proprietary: "partial" },
-  { label: "Code source auditable", rempart: true, builtin: "no", proprietary: "no" },
-  { label: "Aucune télémétrie", rempart: true, builtin: "partial", proprietary: "no" },
-  { label: "Fonctionne hors navigateur", rempart: true, builtin: "no", proprietary: true },
+  { label: "Blocage des publicités vidéo", bloquepub: true, builtin: "partial", proprietary: true },
+  { label: "Anti-pistage avancé", bloquepub: true, builtin: "partial", proprietary: true },
+  { label: "Listes de filtres personnalisables", bloquepub: true, builtin: "no", proprietary: "partial" },
+  { label: "Contrôle parental inclus", bloquepub: true, builtin: "no", proprietary: "partial" },
+  { label: "Code source auditable", bloquepub: true, builtin: "no", proprietary: "no" },
+  { label: "Aucune télémétrie", bloquepub: true, builtin: "partial", proprietary: "no" },
+  { label: "Fonctionne hors navigateur", bloquepub: true, builtin: "no", proprietary: true },
 ];

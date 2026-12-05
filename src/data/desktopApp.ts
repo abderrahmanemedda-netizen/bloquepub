@@ -1,28 +1,31 @@
 export const desktopApp = {
-  name: "Rempart pour Windows",
-  archive: "Rempart-windows-x64.zip",
-  executable: "Rempart.exe",
+  name: "Bloquepub pour Windows",
+  version: "1.0.0",
+  setup: "Bloquepub-Setup.bat",
+  archive: "Bloquepub-windows-x64.zip",
+  hashFile: "Bloquepub-windows-x64.zip.sha256",
+  executable: "Bloquepub.exe",
+  installDir: "%LOCALAPPDATA%\\Bloquepub",
   size: "151 Mo",
   license: "GPL-3.0",
   system: "Windows 10 / 11, 64 bits",
-  repository: "https://github.com/abderrahmanemedda-netizen/rempart",
-  releases: "https://github.com/abderrahmanemedda-netizen/rempart/releases",
-  download:
-    "https://github.com/abderrahmanemedda-netizen/rempart/releases/latest/download/Rempart-windows-x64.zip",
+  repository: "https://github.com/abderrahmanemedda-netizen/bloquepub",
+  releases: "https://github.com/abderrahmanemedda-netizen/bloquepub/releases",
+  setupDownload:
+    "https://github.com/abderrahmanemedda-netizen/bloquepub/releases/latest/download/Bloquepub-Setup.bat",
+  archiveDownload:
+    "https://github.com/abderrahmanemedda-netizen/bloquepub/releases/latest/download/Bloquepub-windows-x64.zip",
   description:
-    "Le site que vous consultez, compilé puis emballé dans Electron : un fichier exécutable qui ouvre la vitrine depuis un serveur local, sans connexion internet, sans installation et sans compte.",
+    "Un installeur de quelques kilo-octets : il télécharge l'archive signée par empreinte SHA-256, l'extrait dans votre session, crée le raccourci du menu Démarrer et lance Bloquepub. Aucune installation n'est nécessaire pour l'exécuter, aucun service système n'est créé.",
   highlights: [
-    "Fonctionne hors ligne : le site est servi depuis le dossier de l'application",
-    "Aucune installation : on extrait le dossier et on double-clique",
-    "Aucune donnée envoyée, aucun service contacté au démarrage",
+    "S'installe sans droits administrateur, dans %LOCALAPPDATA%\\Bloquepub",
+    "Archive vérifiée par empreinte SHA-256 avant extraction",
+    "Fonctionne ensuite hors ligne, sans compte et sans envoi de données",
   ],
-  steps: [
-    "Téléchargez l'archive Rempart-windows-x64.zip.",
-    "Extraitez le dossier Rempart entier : l'exécutable seul ne fonctionne pas, il a besoin des fichiers voisins.",
-    "Double-cliquez sur Rempart.exe : la fenêtre s'ouvre sur le site, hors ligne.",
-  ],
+  status:
+    "État d'avancement : cette version installe l'interface, le tableau de bord et la gestion des listes de filtres. Le moteur qui applique réellement le blocage est la phase 2 de la feuille de route — Bloquepub ne bloque donc pas encore les publicités.",
   warning:
     "Windows SmartScreen peut afficher « l'application n'est pas courante » : le binaire n'est pas signé numériquement, ce qui est normal pour un rendu étudiant. Cliquez sur Plus d'informations puis Exécuter quand même.",
-  honesty:
-    "Rempart.exe est une vitrine : il affiche ce site, il ne bloque aucune publicité. Pour bloquer réellement, prenez un des projets libres proposés ci-dessus.",
+  manualNote:
+    "Vous pouvez aussi télécharger l'archive vous-même, extraire le dossier Bloquepub n'importe où, et double-cliquer sur Bloquepub.exe. L'exécutable seul ne fonctionne pas : il a besoin des fichiers voisins.",
 };

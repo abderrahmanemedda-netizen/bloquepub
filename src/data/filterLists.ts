@@ -22,7 +22,7 @@ export interface FilterList {
 export const filterLists: FilterList[] = [
   {
     id: "base",
-    name: "Base générale Rempart",
+    name: "Base générale Bloquepub",
     category: "Publicité",
     rules: 84200,
     description: "Règles fondamentales couvrant les régies publicitaires les plus répandues.",

@@ -1,11 +1,12 @@
 {
-  "name": "rempart-site",
+  "name": "bloquepub-site",
   "private": true,
+  "license": "GPL-3.0-only",
   "version": "1.0.0",
-  "description": "Site vitrine du bloqueur de publicités libre Rempart — projet du module Logiciel libre.",
+  "description": "Site vitrine du bloqueur de publicités libre Bloquepub — projet du module Logiciel libre.",
   "type": "module",
   "main": "electron/main.cjs",
-  "productName": "Rempart",
+  "productName": "Bloquepub",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
@@ -13,7 +14,9 @@
     "typecheck": "tsc --noEmit",
     "build:app": "vite build --base=./ --outDir app-site",
     "app:build": "npm run build:app && node scripts/build-app.mjs",
-    "app:zip": "node scripts/zip-app.mjs"
+    "app:zip": "node scripts/zip-app.mjs",
+    "app:installer": "node scripts/make-installer.mjs",
+    "app:release": "npm run app:build && npm run app:zip && npm run app:installer"
   },
   "dependencies": {
     "@fontsource-variable/space-grotesk": "^5.2.8",

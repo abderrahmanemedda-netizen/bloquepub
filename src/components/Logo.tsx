@@ -1,7 +1,7 @@
 import { useId } from "react";
 
 export function Logo({ className = "" }: { className?: string }) {
-  const gradientId = `rempart-${useId().replace(/:/g, "")}`;
+  const gradientId = `bloquepub-${useId().replace(/:/g, "")}`;
 
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
@@ -26,7 +26,7 @@ export function Logo({ className = "" }: { className?: string }) {
         />
       </svg>
       <span className="font-display text-lg font-semibold tracking-tight text-slate-900 dark:text-white">
-        Rempart
+        Bloquepub
       </span>
     </span>
   );

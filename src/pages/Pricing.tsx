@@ -30,7 +30,7 @@ export function Pricing() {
   usePageMeta({
     title: "Tarifs — gratuit, Famille et Pro",
     description:
-      "Le cœur de Rempart est gratuit pour toujours. Découvrez les offres Famille et Pro qui financent le développement du logiciel libre.",
+      "Le cœur de Bloquepub est gratuit pour toujours. Découvrez les offres Famille et Pro qui financent le développement du logiciel libre.",
     path: "/tarifs",
   });
 
@@ -204,7 +204,7 @@ export function Pricing() {
           <SectionHeading
             eyebrow="Modèle économique"
             title="Comment un projet libre se finance"
-            description="Rempart suit un modèle « open core » : le blocage essentiel reste libre, et des services optionnels paient le développement."
+            description="Bloquepub suit un modèle « open core » : le blocage essentiel reste libre, et des services optionnels paient le développement."
           />
         </Reveal>
         <div className="mt-10 grid gap-5 md:grid-cols-3">

@@ -40,7 +40,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/70 bg-white/85 backdrop-blur-xl dark:border-white/10 dark:bg-slate-950/80">
       <div className="container-page flex h-16 items-center justify-between gap-4">
-        <Link to="/" className="rounded-lg" aria-label="Rempart — retour à l'accueil">
+        <Link to="/" className="rounded-lg" aria-label="Bloquepub — retour à l'accueil">
           <Logo />
         </Link>
 

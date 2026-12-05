@@ -17,7 +17,7 @@ export interface FaqItem {
 export const faqs: FaqItem[] = [
   {
     category: "Installation",
-    question: "Rempart est-il réellement gratuit ?",
+    question: "Bloquepub est-il réellement gratuit ?",
     answer:
       "Oui. Le cœur du produit est gratuit, sans publicité et sans limite de durée. Les offres payantes financent le développement et ajoutent la synchronisation, les profils multiples et le support prioritaire. Vous pouvez aussi compiler le logiciel vous-même depuis les sources.",
   },
@@ -25,13 +25,13 @@ export const faqs: FaqItem[] = [
     category: "Installation",
     question: "Quelles plateformes sont prises en charge ?",
     answer:
-      "Windows, macOS, GNU/Linux, Android, iOS ainsi que les navigateurs Chrome, Firefox et Edge via une extension. Cette vitrine ne distribue qu'un seul fichier : l'application Windows Rempart, qui est ce site lui-même, servi hors ligne. Les bloqueurs, eux, se téléchargent directement depuis les sources officielles de projets libres réels.",
+      "Windows est disponible dès maintenant par l'installeur Bloquepub-Setup.bat. macOS et GNU/Linux sont en développement ; Android, iOS et l'extension navigateur restent à l'étude. La page Téléchargement affiche l'état réel de chaque plateforme, sans date annoncée.",
   },
   {
     category: "Installation",
     question: "Faut-il des droits administrateur ?",
     answer:
-      "Sur ordinateur, l'installation crée un service système pour filtrer toutes les applications : des droits administrateur sont donc demandés une seule fois. L'extension de navigateur, elle, s'installe sans privilèges particuliers.",
+      "Non. L'installeur écrit uniquement dans %LOCALAPPDATA%\\Bloquepub et ajoute un raccourci à votre menu Démarrer : aucun service système, aucun pilote, aucune modification du réseau. Le filtrage à l'échelle du réseau, qui demanderait des privilèges, appartient aux phases suivantes du projet.",
   },
   {
     category: "Fonctionnement",
@@ -41,25 +41,25 @@ export const faqs: FaqItem[] = [
   },
   {
     category: "Fonctionnement",
-    question: "Rempart ralentit-il la navigation ?",
+    question: "Bloquepub ralentit-il la navigation ?",
     answer:
-      "Non : le moteur de filtrage répond en moins d'une milliseconde. En bloquant les scripts de publicité et de mesure d'audience, Rempart accélère même l'affichage de la majorité des sites.",
+      "Non : le moteur de filtrage répond en moins d'une milliseconde. En bloquant les scripts de publicité et de mesure d'audience, Bloquepub accélère même l'affichage de la majorité des sites.",
   },
   {
     category: "Fonctionnement",
     question: "Que se passe-t-il si un site refuse de s'afficher ?",
     answer:
-      "Certains éditeurs détectent les bloqueurs et affichent un mur d'attente. Vous pouvez désactiver Rempart pour ce site depuis le tableau de bord, en un clic. Le réglage est mémorisé uniquement sur votre appareil.",
+      "Certains éditeurs détectent les bloqueurs et affichent un mur d'attente. Vous pouvez désactiver Bloquepub pour ce site depuis le tableau de bord, en un clic. Le réglage est mémorisé uniquement sur votre appareil.",
   },
   {
     category: "Fonctionnement",
-    question: "Peut-on utiliser Rempart en mode privé ?",
+    question: "Peut-on utiliser Bloquepub en mode privé ?",
     answer:
       "Oui. Ajoutez simplement l'extension à la liste des extensions autorisées en navigation privée, puis choisissez les listes à appliquer dans ce mode.",
   },
   {
     category: "Confidentialité",
-    question: "Quelles données Rempart collecte-t-il ?",
+    question: "Quelles données Bloquepub collecte-t-il ?",
     answer:
       "Aucune. Pas de compte, pas d'identifiant unique, pas de rapport d'usage. Les statistiques de blocage restent dans une base locale sur votre appareil et vous pouvez les effacer à tout moment.",
   },
@@ -77,7 +77,7 @@ export const faqs: FaqItem[] = [
   },
   {
     category: "Licence et projet",
-    question: "Sous quelle licence Rempart est-il publié ?",
+    question: "Sous quelle licence Bloquepub est-il publié ?",
     answer:
       "L'essentiel du code est distribué sous licence GNU GPL-3.0 : vous pouvez l'utiliser, l'étudier, le modifier et le redistribuer, à condition de conserver la même licence pour les œuvres dérivées.",
   },
@@ -89,9 +89,9 @@ export const faqs: FaqItem[] = [
   },
   {
     category: "Licence et projet",
-    question: "Ce site est-il le site officiel de Rempart ?",
+    question: "Ce site est-il le site officiel de Bloquepub ?",
     answer:
-      "Non : il s'agit d'un travail individuel réalisé dans le cadre du module Logiciel libre. La marque Rempart et ses offres sont des éléments de démonstration ; la page Téléchargement renvoie en revanche vers les sites officiels de vrais projets libres (AdGuard Home, AdAway, uBlock Origin, AdGuard pour iOS).",
+      "C'est un travail individuel réalisé dans le cadre du module Logiciel libre : la marque Bloquepub, ses offres et ses chiffres sont des éléments de démonstration. Le dépôt GitHub, lui, est bien réel — il contient le code source de l'application et celui de ce site, publiés sous licence libre.",
   },
   {
     category: "Licence et projet",

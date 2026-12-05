@@ -53,7 +53,7 @@ function startServer() {
 
 async function createWindow(url) {
   const win = new BrowserWindow({
-    title: "Rempart",
+    title: "Bloquepub",
     width: 1360,
     height: 900,
     minWidth: 940,
@@ -75,11 +75,11 @@ async function createWindow(url) {
 
 app.whenReady().then(async () => {
   const baseUrl = app.isPackaged ? await startServer() : DEV_URL;
-  const route = process.env.REMPART_ROUTE;
+  const route = process.env.BLOQUEPUB_ROUTE;
   const url = route && route.startsWith("/") ? new URL(route, baseUrl).toString() : baseUrl;
   const win = await createWindow(url);
 
-  if (process.env.REMPART_SMOKE) {
+  if (process.env.BLOQUEPUB_SMOKE) {
     try {
       const report = await win.webContents.executeJavaScript(
         "JSON.stringify({ title: document.title, h1: document.querySelector('h1')?.textContent || null, links: document.querySelectorAll('a').length })"

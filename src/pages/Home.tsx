@@ -4,9 +4,11 @@ import { Accordion } from "../components/Accordion";
 import { Button } from "../components/Button";
 import { Icon } from "../components/Icon";
 import { Reveal, SectionHeading, StatCounter } from "../components/Reveal";
+import { StarRating } from "../components/StarRating";
 import { faqs } from "../data/faq";
 import { features } from "../data/features";
 import { installSteps, platforms } from "../data/platforms";
+import { demoReviews, summarize } from "../lib/reviews";
 import { usePageMeta } from "../lib/seo";
 
 const blockedFeed = [
@@ -107,7 +109,7 @@ export function Home() {
   usePageMeta({
     title: "Bloqueur de publicités libre et open source",
     description:
-      "Rempart bloque les publicités et les traqueurs sur ordinateur et mobile. Gratuit, sans télémétrie, publié sous licence GPL-3.0.",
+      "Bloquepub bloque les publicités et les traqueurs sur ordinateur et mobile. Gratuit, sans télémétrie, publié sous licence GPL-3.0.",
     path: "/",
   });
 
@@ -138,7 +140,7 @@ export function Home() {
               Naviguez sans publicités, sans pistage, sans compromis.
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-slate-600 dark:text-slate-300">
-              Rempart bloque les publicités et les traqueurs sur tous vos appareils. Un outil libre, gratuit et
+              Bloquepub bloque les publicités et les traqueurs sur tous vos appareils. Un outil libre, gratuit et
               auditable, pensé pour aller vite — et pour respecter votre vie privée par défaut.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -173,21 +175,15 @@ export function Home() {
       >
         <div className="container-page flex flex-col gap-4 py-7 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm font-medium text-slate-500 dark:text-slate-400">
-            Disponible sur les systèmes que vous utilisez déjà
+            Un seul produit, qui vise les systèmes que vous utilisez déjà
           </p>
           <ul className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-medium text-slate-600 dark:text-slate-300">
-            {platforms
-              .filter((platform) => platform.id !== "extension")
-              .map((platform) => (
-                <li key={platform.id} className="inline-flex items-center gap-2">
-                  <Icon name={platform.icon} className="size-4 text-slate-400" />
-                  {platform.label}
-                </li>
-              ))}
-            <li className="inline-flex items-center gap-2">
-              <Icon name="grid" className="size-4 text-slate-400" />
-              Extensions
-            </li>
+            {platforms.map((platform) => (
+              <li key={platform.id} className="inline-flex items-center gap-2">
+                <Icon name={platform.icon} className="size-4 text-slate-400" />
+                {platform.label}
+              </li>
+            ))}
           </ul>
         </div>
       </section>
@@ -195,7 +191,7 @@ export function Home() {
       <section className="container-page py-20">
         <Reveal>
           <SectionHeading
-            eyebrow="Pourquoi Rempart"
+            eyebrow="Pourquoi Bloquepub"
             title="Un bouclier discret, mais complet"
             description="Trois couches de protection qui travaillent ensemble : filtrage réseau, neutralisation du pistage et nettoyage visuel des pages."
           />
@@ -228,16 +224,49 @@ export function Home() {
         </div>
       </section>
 
+      <section className="container-page py-20">
+        <Reveal>
+          <div className="grid items-center gap-8 rounded-3xl border border-slate-200 bg-gradient-to-br from-emerald-500/10 via-white to-lagon-500/10 p-8 sm:p-10 lg:grid-cols-[minmax(0,1fr)_auto] dark:border-white/10 dark:from-emerald-500/10 dark:via-slate-900 dark:to-lagon-500/10">
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-[0.18em] text-emerald-600 dark:text-emerald-400">
+                Visiter avant installer
+              </p>
+              <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
+                L'application écran par écran, et vos avis
+              </h2>
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                Une visite guidée des cinq panneaux, une colonne d'aide avec les raccourcis clavier, et un espace où
+                noter Bloquepub et laisser votre retour.
+              </p>
+            </div>
+            <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+              <div className="rounded-2xl border border-slate-200 bg-white/80 px-4 py-3 text-center dark:border-white/10 dark:bg-slate-950/50">
+                <p className="font-display text-2xl font-semibold text-slate-900 tabular-nums dark:text-white">
+                  {summarize(demoReviews).average.toFixed(1)}
+                  <span className="text-sm font-normal text-slate-400">/5</span>
+                </p>
+                <StarRating value={summarize(demoReviews).average} className="mt-1 justify-center" />
+                <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">avis de démonstration</p>
+              </div>
+              <Button to="/application" size="lg">
+                <Icon name="monitor" className="size-5" />
+                Ouvrir la visite
+              </Button>
+            </div>
+          </div>
+        </Reveal>
+      </section>
+
       <section className="border-y border-slate-200 bg-white/70 py-20 dark:border-white/10 dark:bg-white/[0.02]">
         <div className="container-page">
           <Reveal>
             <SectionHeading
-              eyebrow="Trois étapes"
-              title="De la source officielle au filtrage"
-              description="Pas de compte, pas de configuration interminable : les bloqueurs libres cités fonctionnent dès l'installation avec des listes recommandées."
+              eyebrow="Quatre étapes"
+              title="De l'installeur au tableau de bord"
+              description="Un fichier, une vérification d'empreinte, un dossier dans votre session : Bloquepub s'installe sans compte et sans droits administrateur."
             />
           </Reveal>
-          <ol className="mt-12 grid gap-8 sm:grid-cols-3">
+          <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {installSteps.map((step, index) => (
               <Reveal key={step.title} delay={index * 90}>
                 <li className="relative">
@@ -259,7 +288,7 @@ export function Home() {
         <div className="card-surface grid gap-10 p-8 sm:grid-cols-2 sm:p-10 lg:grid-cols-4">
           <StatCounter value={1_280_000} label="règles de filtrage agrégées" />
           <StatCounter value={26} label="listes maintenues par la communauté" />
-          <StatCounter value={6} label="plateformes couvertes" />
+          <StatCounter value={6} label="plateformes ciblées" />
           <StatCounter value={0} label="télémétrie émise, par conception" />
         </div>
       </section>
@@ -303,7 +332,7 @@ export function Home() {
               Reprenez la main sur votre navigation.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-300">
-              Rejoignez les utilisateurs de Rempart : un web plus rapide, plus propre et plus respectueux. Le cœur du
+              Rejoignez les utilisateurs de Bloquepub : un web plus rapide, plus propre et plus respectueux. Le cœur du
               logiciel restera gratuit et open source.
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">

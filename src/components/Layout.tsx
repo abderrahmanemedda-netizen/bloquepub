@@ -1,8 +1,12 @@
-import { Outlet } from "react-router-dom";
+import { Outlet, useLocation } from "react-router-dom";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
+import { ScrollProgress } from "./ScrollProgress";
 
 export function Layout() {
+  // La clé rejoue l'animation d'entrée à chaque changement de page.
+  const { pathname } = useLocation();
+
   return (
     <div className="flex min-h-screen flex-col">
       <a
@@ -11,9 +15,12 @@ export function Layout() {
       >
         Aller au contenu principal
       </a>
+      <ScrollProgress />
       <Header />
       <main id="contenu" className="flex-1">
-        <Outlet />
+        <div key={pathname} className="page-enter">
+          <Outlet />
+        </div>
       </main>
       <Footer />
     </div>

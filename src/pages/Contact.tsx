@@ -58,7 +58,7 @@ export function Contact() {
   usePageMeta({
     title: "Contact — écrire à l'auteur du projet",
     description:
-      "Une question, un faux positif, une offre ou un partenariat : écrivez à l'auteur du projet Rempart via le formulaire de contact.",
+      "Une question, un faux positif, une offre ou un partenariat : écrivez à l'auteur du projet Bloquepub via le formulaire de contact.",
     path: "/contact",
   });
 
@@ -128,7 +128,7 @@ export function Contact() {
     } catch {
       setStatus("error");
       setSubmitError(
-        "L'envoi a échoué. Réessayez dans quelques instants ou écrivez directement à contact@rempart.example.",
+        "L'envoi a échoué. Réessayez dans quelques instants ou écrivez directement à contact@bloquepub.example.",
       );
     }
   };
@@ -355,11 +355,11 @@ export function Contact() {
             <div className="card-surface p-6">
               <h2 className="font-display text-base font-semibold text-slate-900 dark:text-white">Écrire directement</h2>
               <a
-                href="mailto:contact@rempart.example"
+                href="mailto:contact@bloquepub.example"
                 className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-emerald-700 hover:text-emerald-600 dark:text-emerald-400 dark:hover:text-emerald-300"
               >
                 <Icon name="mail" className="size-4" />
-                contact@rempart.example
+                contact@bloquepub.example
               </a>
               <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                 Adresse fictive à remplacer par la vôtre. Délai de réponse habituel : 48 heures ouvrées.
