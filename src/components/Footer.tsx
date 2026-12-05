@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { author } from "../data/author";
 import { site } from "../data/site";
 import { Icon } from "./Icon";
 import { Logo } from "./Logo";
@@ -23,6 +24,8 @@ const columns: { title: string; links: FooterLink[] }[] = [
     title: "Projet",
     links: [
       { label: "Le projet", to: "/projet" },
+      { label: "Profil de l'auteur", to: "/profil" },
+      { label: "Profil GitHub", to: author.profile, external: true },
       { label: "Questions fréquentes", to: "/faq" },
       { label: "Me contacter", to: "/contact" },
     ],

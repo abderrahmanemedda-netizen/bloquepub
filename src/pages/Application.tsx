@@ -1,40 +1,16 @@
 import { useRef, useState, type KeyboardEvent } from "react";
 import { AppWindow } from "../components/AppWindow";
 import { Accordion } from "../components/Accordion";
-import { Button } from "../components/Button";
+import { Button, buttonClasses } from "../components/Button";
 import { Icon } from "../components/Icon";
+import { LogoMark } from "../components/Logo";
 import { Reveal, SectionHeading } from "../components/Reveal";
 import { ReviewBoard } from "../components/ReviewBoard";
+import { author } from "../data/author";
 import { appScreens, helpTopics, keyboardShortcuts } from "../data/appShowcase";
 import { desktopApp } from "../data/desktopApp";
 import { site } from "../data/site";
 import { usePageMeta } from "../lib/seo";
-
-function AppLogo({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 32 32" className={className} aria-hidden="true" focusable="false">
-      <defs>
-        <linearGradient id="apercu-logo" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#34d399" />
-          <stop offset="0.55" stopColor="#34d3ff" />
-          <stop offset="1" stopColor="#c6f24e" />
-        </linearGradient>
-      </defs>
-      <path
-        d="M16 2.5l9.5 3.8v8c0 5.9-3.9 10.4-9.5 11.9C10.4 24.7 6.5 20.2 6.5 14.3v-8L16 2.5z"
-        fill="url(#apercu-logo)"
-      />
-      <path
-        d="M11 15.8l3.6 3.6 6.6-7.2"
-        fill="none"
-        stroke="#020617"
-        strokeWidth={2.6}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
 
 export function Application() {
   usePageMeta({
@@ -98,7 +74,7 @@ export function Application() {
         <div className="container-page grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
           <div>
             <p className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-emerald-700 dark:text-emerald-300">
-              <AppLogo className="size-4" />
+              <LogoMark className="size-5" />
               L'application
             </p>
             <h1 className="mt-5 max-w-3xl font-display text-4xl font-semibold leading-[1.08] tracking-tight text-slate-900 sm:text-5xl dark:text-white">
@@ -214,6 +190,40 @@ export function Application() {
           <Icon name="alert" className="mt-0.5 size-4 shrink-0" />
           <span>{desktopApp.status}</span>
         </p>
+      </section>
+
+      <section className="container-page py-14">
+        <Reveal>
+          <div className="card-surface flex flex-col items-start gap-6 p-6 sm:flex-row sm:items-center sm:p-7">
+            <span className="inline-flex size-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500 to-lagon-500 font-display text-lg font-semibold text-slate-950">
+              AM
+            </span>
+            <div className="flex-1">
+              <p className="font-display text-base font-semibold text-slate-900 dark:text-white">
+                {author.name} — {author.level}
+              </p>
+              <p className="mt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                {author.school}. Bloquepub est un travail individuel du module Logiciel libre, mené de l'interface
+                jusqu'à l'installeur.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <Button to="/profil">
+                <Icon name="users" className="size-4" />
+                Consulter mon profil
+              </Button>
+              <a
+                href={author.profile}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={buttonClasses("ghost", "md")}
+              >
+                <Icon name="external" className="size-4" />
+                GitHub
+              </a>
+            </div>
+          </div>
+        </Reveal>
       </section>
 
       <section className="border-y border-slate-200 bg-white/60 py-16 dark:border-white/10 dark:bg-white/[0.02] sm:py-20">

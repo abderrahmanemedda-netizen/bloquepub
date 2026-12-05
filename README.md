@@ -80,11 +80,12 @@ release/Bloquepub/     # Application Windows générée : Bloquepub.exe (génér
 | Route | Contenu et interactions |
 | --- | --- |
 | `/` | Hero avec rapport de protection animé (compteurs + flux simulé), plateformes, 3 piliers, visite de l'app, guide d'installation, chiffres clés, FAQ, appel à l'action |
-| `/application` | Visite guidée des cinq écrans (onglets ARIA + aperçu de fenêtre interactif), colonne d'aide (accordéon, raccourcis clavier, ligne de commande à copier), avis et notes des utilisateurs |
+| `/application` | Visite guidée des cinq écrans (onglets ARIA + aperçu de fenêtre interactif), carte « qui fait ce projet » vers `/profil`, colonne d'aide (accordéon, raccourcis clavier, ligne de commande à copier), avis et notes des utilisateurs |
 | `/fonctionnalites` | Six piliers, explorateur de listes de filtres (recherche, catégories, interrupteurs, réinitialisation), extrait de configuration |
 | `/telechargement` | Installation de Bloquepub sur Windows : installeur `Bloquepub-Setup.bat`, vérification SHA-256, extraction dans `%LOCALAPPDATA%\Bloquepub`, configuration requise, **état d'avancement par plateforme** |
 | `/tarifs` | Trois offres, bascule **mensuel / annuel**, tableau comparatif, FAQ tarifaire |
 | `/projet` | Objectif pédagogique, quatre libertés du logiciel libre, pile technique, feuille de route, responsabilités de l'auteur, guide de contribution |
+| `/profil` | Profil de l'auteur : études (ESST Alger), identité GitHub, statistiques et dépôts récupérés sur `api.github.com`, liens vers le profil, le code et les versions publiées ; repli affiché si le réseau manque |
 | `/faq` | Recherche plein texte, filtres par thème, accordéons accessibles, question non listée |
 | `/contact` | Formulaire validé (nom, e-mail, sujet, message), envoi via `fetch` si `VITE_CONTACT_ENDPOINT` est défini, sinon simulation avec écran de confirmation |
 | `*` | Page 404 avec liens de retour |
@@ -97,6 +98,12 @@ verrouillage du scroll), titres et descriptions SEO par page, images et polices 
 Les avis et notes saisis sur `/application` sont stockés dans `localStorage` (clé
 `bloquepub-reviews-v1`) : aucun serveur ne les reçoit, et les cinq avis de départ sont marqués
 « Avis de démonstration » pour ne pas simuler des retours réels.
+
+La marque tient dans un seul composant : `LogoMark` (`src/components/Logo.tsx`) dessine le badge
+(carré arrondi dégradé, bouclier blanc, barre oblique de blocage) et sert aussi au favicon
+(`public/favicon.svg`), à l'animation d'ouverture et à la barre de l'aperçu de fenêtre. Le texte
+affiché sur le profil GitHub public est le fichier `profile/README.md`, poussé sur le dépôt
+`abderrahmanemedda-netizen/abderrahmanemedda-netizen`.
 
 ## Distribution : un seul logiciel, Bloquepub
 
@@ -193,7 +200,7 @@ est déjà inclus dans `dist/` : les routes comme `/tarifs` fonctionnent sans co
 
 1. Remplacer la marque de démonstration « Bloquepub » (nom, logo `src/components/Logo.tsx`, favicon, textes).
 2. Remplacer les données de démonstration : prix (`src/data/plans.ts`), feuille de route et responsabilités
-   (`src/data/project.ts`), adresse `contact@bloquepub.example` (pages Contact et Footer).
+   (`src/data/project.ts`), adresse e-mail `site.email` (`src/data/site.ts`, reprise par la page Contact).
 3. Définir `VITE_SITE_URL` et, si besoin, `VITE_CONTACT_ENDPOINT` côté hébergeur.
 4. Fournir une vraie image sociale (`public/og-image.png`, 1200×630) et mettre à jour les balises
    dans `index.html` et `src/lib/seo.ts`.

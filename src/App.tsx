@@ -10,6 +10,7 @@ import { Features } from "./pages/Features";
 import { Home } from "./pages/Home";
 import { NotFound } from "./pages/NotFound";
 import { Pricing } from "./pages/Pricing";
+import { Profile } from "./pages/Profile";
 import { Project } from "./pages/Project";
 
 export function App() {
@@ -24,6 +25,7 @@ export function App() {
           <Route path="fonctionnalites" element={<Features />} />
           <Route path="telechargement" element={<Download />} />
           <Route path="tarifs" element={<Pricing />} />
+          <Route path="profil" element={<Profile />} />
           <Route path="projet" element={<Project />} />
           <Route path="faq" element={<Faq />} />
           <Route path="contact" element={<Contact />} />

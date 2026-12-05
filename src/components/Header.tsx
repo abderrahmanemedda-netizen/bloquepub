@@ -31,7 +31,7 @@ export function Header() {
   }, [open]);
 
   const linkClasses = ({ isActive }: { isActive: boolean }) =>
-    `block rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
+    `block rounded-full px-2.5 py-2 text-sm font-medium transition-colors xl:px-3.5 ${
       isActive
         ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
         : "text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { LogoMark } from "./Logo";
 
 const SEEN_KEY = "bloquepub-splash-seen";
 const TOTAL_MS = 2000;
@@ -37,32 +38,13 @@ export function Splash() {
         <div className="splash-shield relative">
           <span className="absolute inset-0 animate-pulse-ring rounded-full bg-emerald-400/25" />
           <span className="relative inline-flex size-20 items-center justify-center rounded-3xl bg-white/10 ring-1 ring-white/20 backdrop-blur">
-            <svg viewBox="0 0 24 24" className="size-10 text-emerald-300" aria-hidden="true">
-              <path
-                d="M12 3l7 2.7v6.1c0 4.6-3 8.1-7 9.2-4-1.1-7-4.6-7-9.2V5.7L12 3z"
-                fill="currentColor"
-                opacity="0.25"
-              />
-              <path
-                d="M12 3l7 2.7v6.1c0 4.6-3 8.1-7 9.2-4-1.1-7-4.6-7-9.2V5.7L12 3z"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeLinejoin="round"
-              />
-              <path
-                d="M8.4 12.4l2.6 2.6 4.6-5"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.9"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
+            <LogoMark className="size-11" />
           </span>
         </div>
 
-        <p className="font-display text-2xl font-semibold tracking-tight text-white">Bloquepub</p>
+        <p className="font-display text-2xl font-semibold tracking-tight text-white">
+          Bloque<span className="text-emerald-300">pub</span>
+        </p>
 
         <p className="text-sm font-medium tracking-wide text-emerald-100/90">
           Ouverture de l'interface locale…

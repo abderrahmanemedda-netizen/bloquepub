@@ -1,7 +1,7 @@
 export const site = {
   name: "Bloquepub",
   tagline: "Le bloqueur de publicités libre et open source.",
-  email: "contact@bloquepub.example",
+  email: "abderrahmane.medda@esst-sup.com",
   license: "GPL-3.0",
   mission:
     "Bloquepub est né dans le cadre du module Logiciel libre : montrer qu'un outil grand public peut être agréable, efficace et entièrement auditable.",
@@ -20,5 +20,6 @@ export const navItems: NavItem[] = [
   { to: "/telechargement", label: "Téléchargement" },
   { to: "/tarifs", label: "Tarifs" },
   { to: "/projet", label: "Le projet" },
+  { to: "/profil", label: "Profil" },
   { to: "/faq", label: "FAQ" },
 ];

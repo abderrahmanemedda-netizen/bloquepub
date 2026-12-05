@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { Button } from "../components/Button";
 import { Icon } from "../components/Icon";
+import { site } from "../data/site";
 import { usePageMeta } from "../lib/seo";
 
 const subjectOptions = [
@@ -128,7 +129,7 @@ export function Contact() {
     } catch {
       setStatus("error");
       setSubmitError(
-        "L'envoi a échoué. Réessayez dans quelques instants ou écrivez directement à contact@bloquepub.example.",
+        `L'envoi a échoué. Réessayez dans quelques instants ou écrivez directement à ${site.email}.`,
       );
     }
   };
@@ -355,14 +356,14 @@ export function Contact() {
             <div className="card-surface p-6">
               <h2 className="font-display text-base font-semibold text-slate-900 dark:text-white">Écrire directement</h2>
               <a
-                href="mailto:contact@bloquepub.example"
+                href={`mailto:${site.email}`}
                 className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-emerald-700 hover:text-emerald-600 dark:text-emerald-400 dark:hover:text-emerald-300"
               >
                 <Icon name="mail" className="size-4" />
-                contact@bloquepub.example
+                {site.email}
               </a>
               <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                Adresse fictive à remplacer par la vôtre. Délai de réponse habituel : 48 heures ouvrées.
+                Adresse de contact de l'auteur du projet. Délai de réponse habituel : 48 heures ouvrées.
               </p>
               <p className="mt-3 inline-flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
                 <Icon name="clock" className="size-3.5" />

@@ -59,8 +59,15 @@ export function Button({
   }
 
   if (href) {
+    const external = /^https?:\/\//.test(href);
     return (
-      <a href={href} className={classes} onClick={onClick} aria-label={aria["aria-label"]}>
+      <a
+        href={href}
+        className={classes}
+        onClick={onClick}
+        aria-label={aria["aria-label"]}
+        {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      >
         {children}
       </a>
     );
